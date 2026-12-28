@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarica Skola Qyal — L'agente di coding per terminale · Skola</title>
+<meta name="description" content="Scarica Skola Qyal per Linux, Windows e macOS: l'agente di coding in Rust con Jyaq e Kimih. Chat, ricerca web, tool per il workspace, immagini, video, musica e voce direttamente dal terminale.">
+<link rel="canonical" href="https://chatbot.skola-app.org/install.html">
+<meta name="theme-color" content="#0b080d">
+<link rel="icon" href="icon.png?v=6" type="image/png">
+<link rel="apple-touch-icon" href="icon.png?v=6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scarica Skola Qyal">
+<meta property="og:description" content="L'agente di coding in Rust con Jyaq e Kimih: tutto Skola ChatBot più i tool per il tuo workspace, dal terminale.">
+<meta property="og:url" content="https://chatbot.skola-app.org/install.html">
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    var saved = localStorage.getItem('nyra_theme') || 'system';
+    var resolved = saved;
+    if (saved === 'system') {
+      resolved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    d.setAttribute('data-theme', resolved === 'light' ? 'light' : 'dark');
+  } catch (e) {}
+})();
+</script>
+<style>
+/* ============ FONT UBUNTU (self-hosted) ============ */
+@font-face{font-family:"Ubuntu";src:url("font/Ubuntu/Ubuntu-Light.ttf") format("truetype");font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url("font/Ubuntu/Ubuntu-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url("font/Ubuntu/Ubuntu-Medium.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url("font/Ubuntu/Ubuntu-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url("font/Ubuntu/Ubuntu-Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url("font/Ubuntu/Ubuntu-BoldItalic.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}
+
+/* ============ TOKENS — MATERIAL YOU EXPRESSIVE 3 ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --f:'Ubuntu',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#0b080d;
+  --bg-2:#151018;
+  --surface:#1b151f;
+  --surface2:#241e28;
+  --surface3:#302934;
+  --outline:rgba(208,197,211,0.16);
+  --outline-strong:rgba(208,197,211,0.3);
+  --primary:#ff6873;
+  --on-primary:#2b0007;
+  --primary-container:#512b84;
+  --on-primary-container:#f0e2ff;
+  --accent-3:#d3b6ff;
+  --accent-grad:linear-gradient(135deg,#ff6873 0%,#d3b6ff 100%);
+  --on-surface:#f2edf4;
+  --on-surface-variant:#d0c5d3;
+  --on-surface-dim:#998e9d;
+  --green:#7fe0a8;
+  --gold:#ffd36e;
+  --red:#ffb4ab;
+  --topbar:rgba(11,8,13,0.78);
+  --terminal-bg:#0e0a12;
+  --terminal-bar:#1a1420;
+  --code-bg:#120d16;
+  --radius-s:12px;
+  --radius-m:18px;
+  --radius-l:26px;
+  --radius-xl:34px;
+  --shadow-card:0 24px 72px rgba(0,0,0,0.5);
+  --shadow-soft:0 12px 36px rgba(0,0,0,0.32);
+  --shadow-pill:0 10px 32px rgba(0,0,0,0.36);
+  --glow-opacity:0.34;
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-standard:cubic-bezier(0.2,0,0,1);
+  --ease-emph:cubic-bezier(0.16,1,0.3,1);
+}
+html[data-theme="light"]{
+  --bg:#fff8f8;
+  --bg-2:#fdf1f2;
+  --surface:#ffffff;
+  --surface2:#f7eaec;
+  --surface3:#f1e4e6;
+  --outline:rgba(132,115,117,0.22);
+  --outline-strong:rgba(132,115,117,0.4);
+  --primary:#d83b52;
+  --on-primary:#ffffff;
+  --primary-container:#ecdcff;
+  --on-primary-container:#2b0a55;
+  --accent-3:#6841a3;
+  --accent-grad:linear-gradient(135deg,#d83b52 0%,#6841a3 100%);
+  --on-surface:#21191a;
+  --on-surface-variant:#524345;
+  --on-surface-dim:#7c6c6e;
+  --green:#006a60;
+  --gold:#8a5a00;
+  --red:#ba1a1a;
+  --topbar:rgba(255,248,248,0.82);
+  --shadow-card:0 20px 56px rgba(33,25,26,0.14);
+  --shadow-soft:0 10px 28px rgba(33,25,26,0.1);
+  --shadow-pill:0 6px 24px rgba(33,25,26,0.08);
+  --glow-opacity:0.13;
+}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--f);
+  background:var(--bg);
+  color:var(--on-surface);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  transition:background .3s ease,color .3s ease;
+}
+img,svg,canvas{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+code,pre,.mono{font-family:var(--mono)}
+::selection{background:var(--primary);color:var(--on-primary)}
+:focus-visible{outline:3px solid var(--accent-3);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-80px;z-index:999;padding:12px 18px;border-radius:50px;background:var(--primary);color:var(--on-primary);font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:14px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.bg-glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-glow span{position:absolute;border-radius:50%;filter:blur(110px);opacity:var(--glow-opacity);animation:drift 20s ease-in-out infinite alternate}
+.bg-glow span:first-child{width:620px;height:620px;top:-160px;left:6%;background:radial-gradient(circle,#ff6873 0%,#8e001e 48%,transparent 72%)}
+.bg-glow span:last-child{width:560px;height:560px;top:24%;right:-140px;background:radial-gradient(circle,#d3b6ff 0%,#ff6873 46%,transparent 72%);animation-delay:-9s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-4%,5%) scale(1.09)}}
+
+/* ============ BUTTONS & SHARED ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:12px 24px;border-radius:50px;border:1px solid transparent;
+  font-family:var(--f);font-size:.95rem;font-weight:700;text-decoration:none;cursor:pointer;
+  transition:transform .3s var(--ease-spring),background .2s,border-color .2s,box-shadow .25s,opacity .2s;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:0 12px 30px rgba(255,104,115,.26)}
+.btn-primary:hover{background:var(--primary);box-shadow:0 16px 38px rgba(255,104,115,.34)}
+html[data-theme="light"] .btn-primary{box-shadow:0 12px 28px rgba(216,59,82,.24)}
+.btn-tonal{background:var(--primary-container);color:var(--on-primary-container);border-color:var(--outline)}
+.btn-tonal:hover{border-color:var(--primary)}
+.btn-outline{background:transparent;color:var(--on-surface);border-color:var(--outline-strong)}
+.btn-outline:hover{border-color:var(--primary);background:var(--surface2)}
+.btn-ghost{background:var(--surface2);color:var(--on-surface-variant);border-color:var(--outline)}
+.btn-ghost:hover{color:var(--on-surface);border-color:var(--outline-strong)}
+.btn-lg{min-height:54px;padding:15px 30px;font-size:1.02rem}
+.btn-small{min-height:40px;padding:9px 18px;font-size:.84rem}
+.btn-block{width:100%}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface2);border:1px solid var(--outline);color:var(--on-surface-variant);
+  transition:transform .3s var(--ease-spring),color .2s,background .2s;
+}
+.icon-btn:hover{color:var(--primary);transform:translateY(-2px)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn svg{width:19px;height:19px}
+html[data-theme="dark"] .ico-moon{display:none}
+html[data-theme="light"] .ico-sun{display:none}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;width:fit-content;
+  padding:7px 15px;border-radius:50px;background:var(--primary-container);color:var(--on-primary-container);
+  border:1px solid var(--outline);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 0 rgba(255,104,115,.55);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,104,115,0)}100%{box-shadow:0 0 0 0 rgba(255,104,115,0)}}
+.grad{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.copy-btn{
+  border:1px solid var(--outline);background:var(--surface3);color:var(--on-surface-variant);
+  font-family:var(--f);font-size:.72rem;font-weight:700;letter-spacing:.02em;
+  padding:6px 12px;min-height:30px;border-radius:50px;cursor:pointer;flex-shrink:0;
+  transition:background .2s,color .2s,transform .25s var(--ease-spring);
+}
+.copy-btn:hover{background:var(--primary-container);color:var(--on-surface)}
+.copy-btn:active{transform:scale(.92)}
+.copy-btn.done{background:var(--green);color:var(--bg);border-color:transparent}
+
+/* ============ TOPBAR ============ */
+.topbar{position:sticky;top:0;z-index:50;background:var(--topbar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--outline)}
+.topbar-inner{width:min(1180px,100% - 32px);margin-inline:auto;display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand-name{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand-name b{font-weight:700;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.topnav{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px}
+.topnav a{text-decoration:none;color:var(--on-surface-variant);font-size:.86rem;font-weight:500;padding:9px 14px;border-radius:50px;transition:background .2s,color .2s}
+.topnav a:hover{background:var(--surface2);color:var(--on-surface)}
+.top-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+/* ============ HERO ============ */
+.hero{padding:clamp(36px,5.5vw,76px) 0 clamp(44px,6vw,84px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4.5vw,60px);align-items:center}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hero h1{font-size:clamp(2.25rem,4.9vw,3.95rem);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.lead{font-size:clamp(1rem,1.4vw,1.1rem);color:var(--on-surface-variant);max-width:56ch;line-height:1.65}
+.lead strong{color:var(--on-surface);font-weight:700}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.cmd-pill{
+  display:flex;align-items:center;gap:11px;width:100%;max-width:560px;
+  background:var(--code-bg);border:1px solid var(--outline);border-radius:var(--radius-m);
+  padding:11px 12px 11px 16px;color:#e9e2ee;box-shadow:var(--shadow-soft);
+}
+.cmd-prompt{color:#7ee0a3;font-family:var(--mono);font-weight:700;flex-shrink:0}
+.cmd-pill code{font-size:.78rem;line-height:1.5;flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;color:#d9d0e0}
+.cmd-pill code::-webkit-scrollbar{display:none}
+.cmd-pill .copy-btn{background:rgba(255,255,255,.08);color:#e9e2ee;border-color:rgba(255,255,255,.14)}
+.cmd-pill .copy-btn:hover{background:rgba(255,104,115,.25);color:#fff}
+.cmd-pill .copy-btn.done{background:#7ee0a3;color:#0b080d}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hero-chips li{
+  padding:7px 13px;border-radius:50px;background:var(--surface2);border:1px solid var(--outline);
+  color:var(--on-surface-variant);font-size:.78rem;font-weight:500;
+}
+.hero-chips code{font-size:.74rem;color:var(--on-surface)}
+
+/* ============ DEMO: TERMINALE + KIMIH ============ */
+.hero-demo{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+.demo-glow{position:absolute;inset:8% 2% 12% 2%;background:var(--accent-grad);filter:blur(70px);opacity:calc(var(--glow-opacity) * .55);z-index:-1;border-radius:40px}
+.term{
+  background:var(--terminal-bg);border:1px solid rgba(208,197,211,.16);border-radius:var(--radius-l);
+  overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.55);color:#e9e2ee;
+}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--terminal-bar);border-bottom:1px solid rgba(255,255,255,.06)}
+.tdot{width:11px;height:11px;border-radius:50%}
+.tdot.r{background:#ff6873}.tdot.y{background:#ffd36e}.tdot.g{background:#7ee0a3}
+.term-title{flex:1;text-align:center;font-size:.74rem;color:#9d92a5;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-badge{font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:50px;background:rgba(211,182,255,.14);color:#d3b6ff;border:1px solid rgba(211,182,255,.25)}
+.term-body{padding:16px 18px 6px;min-height:246px;font-family:var(--mono);font-size:.78rem;line-height:1.6;display:flex;flex-direction:column;gap:5px}
+.tl{opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;word-break:break-word;min-height:1.6em}
+.tl.on{opacity:1;transform:none}
+.tl.dim{color:#857a8d}
+.tl.route{color:#d3b6ff}
+.tl .t-user{color:#ff8fa3;font-weight:700;margin-right:7px}
+.tl.tool{color:#b9aec2}
+.tl.tool .t-ico{color:#ffd36e}
+.tl.tool .t-ok{color:#7ee0a3;font-weight:700}
+.tl.tool .t-pill{display:inline-block;font-size:.64rem;padding:1px 6px;border-radius:50px;background:rgba(126,224,163,.14);color:#7ee0a3;margin-left:5px;vertical-align:1px}
+.tl.reply .t-text{color:#f4eef7}
+.tl.happy{color:#7ee0a3}
+.tl.happy .t-happy{color:#ffd36e}
+.spin{display:inline-block;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.t-caret{display:inline-block;width:7px;height:1.02em;background:#d3b6ff;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-input{display:flex;align-items:center;gap:8px;padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.06);font-family:var(--mono);font-size:.8rem;color:#f4eef7;min-height:46px}
+.t-prompt{color:#ff8fa3;font-weight:700}
+.term-typed{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.term-input .t-caret{background:#ff8fa3}
+.term-hint{margin-left:auto;font-family:var(--f);font-size:.68rem;color:#7e7386;white-space:nowrap}
+.kimih-dock{
+  display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;
+  background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-l);
+  padding:14px;box-shadow:var(--shadow-soft);
+}
+.kimih-canvas-wrap{border-radius:20px;overflow:hidden;background:#f6f0fa;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 8px 22px rgba(0,0,0,.22);line-height:0}
+#kimihCanvas{width:100%;height:auto;aspect-ratio:36/20;image-rendering:pixelated;image-rendering:crisp-edges}
+.kimih-info{display:flex;flex-direction:column;gap:8px;min-width:0}
+.kimih-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kimih-head strong{font-size:.9rem;font-weight:700}
+.kimih-dot{width:9px;height:9px;border-radius:50%;background:#ff8fa3;flex-shrink:0;transition:background .25s}
+.kimih-state-tag{margin-left:auto;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--primary);background:var(--primary-container);border:1px solid var(--outline);padding:2px 9px;border-radius:50px}
+#kimihDesc{font-size:.78rem;color:var(--on-surface-variant);line-height:1.45;min-height:3em}
+.state-chips{display:flex;flex-wrap:wrap;gap:6px}
+.state-chips button{
+  border:1px solid var(--outline);background:var(--surface2);color:var(--on-surface-variant);
+  font-family:var(--f);font-size:.68rem;font-weight:600;padding:5px 10px;border-radius:50px;cursor:pointer;
+  transition:all .22s var(--ease-spring);
+}
+.state-chips button:hover{color:var(--on-surface);transform:translateY(-1px);border-color:var(--outline-strong)}
+.state-chips button.active{background:var(--primary-container);color:var(--on-primary-container);border-color:var(--primary)}
+
+/* ============ SECTIONS ============ */
+.section{padding:clamp(44px,6vw,84px) 0;position:relative}
+.section-head{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:clamp(26px,3.4vw,42px)}
+.section-head h2{font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.section-head p{color:var(--on-surface-variant);font-size:1rem;line-height:1.65}
+
+/* ============ DOWNLOAD CARDS ============ */
+.os-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.os-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-xl);
+  padding:24px;box-shadow:var(--shadow-soft);
+  transition:transform .35s var(--ease-spring),border-color .25s,box-shadow .3s;
+}
+.os-card:hover{transform:translateY(-5px);border-color:var(--outline-strong);box-shadow:var(--shadow-card)}
+.os-card.recommended{border-color:rgba(255,104,115,.55);background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 8%,var(--surface)) 0%,var(--surface) 55%)}
+.os-card.recommended:hover{border-color:var(--primary)}
+.os-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.os-icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;overflow:hidden;flex-shrink:0;background:var(--primary-container);color:var(--on-primary-container);border:1px solid var(--outline);transition:background .25s,color .25s}
+.os-icon svg{width:30px;height:30px;display:block}
+.os-card.recommended .os-icon{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.badge{font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:50px;border:1px solid var(--outline);white-space:nowrap}
+.badge-primary{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.badge-tonal{background:var(--surface3);color:var(--on-surface-variant)}
+.os-card h3{font-size:1.4rem;letter-spacing:-.02em;font-weight:700}
+.os-sub{font-size:.78rem;color:var(--on-surface-dim);margin-top:-6px}
+.os-desc{font-size:.88rem;color:var(--on-surface-variant);line-height:1.55}
+.os-desc code,.os-meta code{font-size:.8em;background:var(--surface2);border:1px solid var(--outline);padding:1px 6px;border-radius:6px}
+.os-meta{list-style:none;display:flex;flex-direction:column;gap:7px;margin:6px 0 14px;font-size:.8rem;color:var(--on-surface-variant)}
+.os-meta li{position:relative;padding-left:16px}
+.os-meta li::before{content:'';position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.os-card .btn{margin-top:auto}
+.hash{margin-top:10px;font-size:.72rem;color:var(--on-surface-dim)}
+.hash summary{cursor:pointer;width:fit-content;font-weight:600;padding:3px 0;user-select:none}
+.hash summary:hover{color:var(--on-surface)}
+.hash code{display:block;margin-top:6px;padding:9px 11px;border-radius:var(--radius-s);background:var(--code-bg);color:#cfc5d8;border:1px solid var(--outline);font-size:.66rem;line-height:1.5;word-break:break-all;overflow-wrap:anywhere}
+.os-foot{margin-top:18px;padding:16px 20px;border-radius:var(--radius-l);background:var(--surface2);border:1px solid var(--outline);font-size:.86rem;color:var(--on-surface-variant);line-height:1.6}
+.os-foot strong{color:var(--on-surface)}
+
+/* ============ GUIDA A TAB ============ */
+.guide-card{background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-xl);box-shadow:var(--shadow-soft);overflow:hidden}
+.tabs{display:flex;gap:6px;padding:10px;background:var(--surface2);border-bottom:1px solid var(--outline);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:1;min-width:max-content;min-height:44px;padding:10px 20px;border-radius:50px;border:1px solid transparent;
+  background:transparent;color:var(--on-surface-variant);font-family:var(--f);font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .26s var(--ease-spring);white-space:nowrap;
+}
+.tabs button:hover{color:var(--on-surface);background:var(--surface3)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--primary);border-color:var(--outline);box-shadow:var(--shadow-pill)}
+.tab-panel{display:none;padding:clamp(20px,3vw,34px);gap:20px;flex-direction:column}
+.tab-panel.active{display:flex;animation:fadeUp .35s var(--ease-emph) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.steps{list-style:none;counter-reset:step;display:grid;gap:11px}
+.steps li{counter-increment:step;position:relative;padding-left:42px;color:var(--on-surface-variant);font-size:.92rem;line-height:1.6;min-height:30px}
+.steps li::before{
+  content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+  background:var(--primary-container);color:var(--on-primary-container);font-size:.78rem;font-weight:700;
+  display:grid;place-items:center;
+}
+.steps strong{color:var(--on-surface)}
+.steps a{color:var(--primary);font-weight:600}
+.steps code{font-size:.82em;background:var(--surface2);border:1px solid var(--outline);padding:1px 6px;border-radius:6px;color:var(--on-surface)}
+.code-block{border-radius:var(--radius-m);background:var(--code-bg);border:1px solid var(--outline);overflow:hidden;color:#e9e2ee;box-shadow:var(--shadow-soft)}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px 9px 16px;background:var(--terminal-bar);border-bottom:1px solid rgba(255,255,255,.06);font-size:.7rem;color:#9d92a5;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.code-head .copy-btn{background:rgba(255,255,255,.08);color:#e9e2ee;border-color:rgba(255,255,255,.14);text-transform:none;letter-spacing:0}
+.code-head .copy-btn:hover{background:rgba(255,104,115,.25);color:#fff}
+.code-head .copy-btn.done{background:#7ee0a3;color:#0b080d}
+.code-block pre{padding:16px 18px;overflow-x:auto;font-size:.8rem;line-height:1.7;scrollbar-width:thin}
+.code-block pre code{font-family:var(--mono);color:#e2d9ea}
+.note{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;border-radius:var(--radius-m);background:var(--surface2);border:1px solid var(--outline);font-size:.82rem;color:var(--on-surface-variant);line-height:1.55}
+.note svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:var(--primary)}
+.note code{font-size:.82em;background:var(--surface3);padding:1px 5px;border-radius:5px;color:var(--on-surface)}
+
+/* ============ BENTO FUNZIONI ============ */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.feat{
+  position:relative;display:flex;flex-direction:column;gap:11px;padding:24px;
+  background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-soft);overflow:hidden;
+  transition:transform .35s var(--ease-spring),border-color .25s,box-shadow .3s;
+}
+.feat:hover{transform:translateY(-4px);border-color:var(--outline-strong);box-shadow:var(--shadow-card)}
+.feat::after{content:'';position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-80px;background:var(--accent-grad);filter:blur(50px);opacity:calc(var(--glow-opacity) * .38);pointer-events:none}
+.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-8{grid-column:span 8}
+.feat-ico{width:44px;height:44px;border-radius:15px;background:var(--primary-container);color:var(--on-primary-container);display:grid;place-items:center;flex-shrink:0}
+.feat-ico svg{width:22px;height:22px}
+.feat h3{font-size:1.12rem;font-weight:700;letter-spacing:-.015em}
+.feat p{font-size:.88rem;color:var(--on-surface-variant);line-height:1.6}
+.feat p strong{color:var(--on-surface)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.feat-tags code{font-size:.7rem;padding:4px 9px;border-radius:50px;background:var(--surface2);border:1px solid var(--outline);color:var(--on-surface-variant)}
+.feat.kimih-feat{background:linear-gradient(160deg,color-mix(in srgb,var(--primary) 7%,var(--surface)),var(--surface) 62%)}
+.feat-mini-kimih{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
+.feat-mini-kimih canvas{width:148px;height:auto;aspect-ratio:36/20;border-radius:14px;image-rendering:pixelated;box-shadow:0 6px 16px rgba(0,0,0,.25);background:#f6f0fa;flex-shrink:0}
+.feat-mini-kimih span{font-size:.76rem;color:var(--on-surface-dim);line-height:1.45}
+
+/* ============ COMANDI ============ */
+.cmd-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.cmd-card{background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-soft)}
+.cmd-card h3{font-size:1.05rem;font-weight:700;margin-bottom:14px}
+.cmd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.cmd-list div{display:flex;align-items:baseline;gap:10px;font-size:.8rem;color:var(--on-surface-variant);line-height:1.5}
+.cmd-list code{font-size:.76rem;color:var(--primary);font-weight:600;white-space:nowrap}
+.keys-list{display:flex;flex-direction:column;gap:9px}
+.keys-list div{display:flex;align-items:center;gap:12px;font-size:.84rem;color:var(--on-surface-variant)}
+.keys-list code{font-size:.78em;background:var(--surface2);border:1px solid var(--outline);padding:1px 5px;border-radius:5px;color:var(--on-surface)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:9px;background:var(--surface2);border:1px solid var(--outline-strong);border-bottom-width:3px;color:var(--on-surface);font-family:var(--mono);font-size:.7rem;font-weight:600;white-space:nowrap}
+.cmd-card .note{margin-top:18px}
+
+/* ============ FAQ ============ */
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.faq-item{background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-l);overflow:hidden;transition:border-color .25s}
+.faq-item[open]{border-color:var(--outline-strong)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-size:.96rem;font-weight:600;user-select:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:1.35rem;font-weight:400;color:var(--primary);line-height:1;transition:transform .3s var(--ease-spring);flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item .faq-body{padding:0 22px 20px;color:var(--on-surface-variant);font-size:.88rem;line-height:1.65}
+.faq-item .faq-body code{font-size:.82em;background:var(--surface2);border:1px solid var(--outline);padding:1px 6px;border-radius:6px;color:var(--on-surface)}
+.faq-item .faq-body a{color:var(--primary);font-weight:600}
+
+/* ============ FOOTER ============ */
+.site-footer{border-top:1px solid var(--outline);padding:34px 0 42px;margin-top:20px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.footer-brand img{width:26px;height:26px;border-radius:50%;background:#fff;padding:1px}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 4px;font-size:.82rem}
+.footer-links a{text-decoration:none;color:var(--on-surface-variant);padding:6px 11px;border-radius:50px;transition:background .2s,color .2s}
+.footer-links a:hover{background:var(--surface2);color:var(--on-surface)}
+.footer-note{width:100%;font-size:.76rem;color:var(--on-surface-dim);line-height:1.6}
+
+/* ============ REVEAL & MOTION ============ */
+html.js .reveal{opacity:0;transform:translateY(18px)}
+html.js .reveal.in{opacity:1;transform:none;transition:opacity .6s var(--ease-emph),transform .6s var(--ease-emph)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-copy{max-width:760px}
+  .hero-demo{max-width:760px;width:100%}
+  .os-grid{grid-template-columns:minmax(0,1fr);max-width:680px}
+  .span-7,.span-5,.span-4,.span-8{grid-column:span 6}
+  .cmd-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .topnav{display:none}
+  .top-actions{margin-left:auto}
+}
+@media (max-width:680px){
+  .wrap{width:min(1180px,100% - 28px)}
+  .topbar-inner{min-height:60px;gap:10px}
+  .brand-name{font-size:.98rem}
+  .top-actions .btn-small{padding:8px 13px;font-size:.78rem}
+  .hero{padding-top:28px}
+  .cta-row{width:100%}
+  .cta-row .btn{flex:1 1 auto}
+  .span-7,.span-5,.span-4,.span-8{grid-column:span 12}
+  .cmd-list{grid-template-columns:minmax(0,1fr)}
+  .kimih-dock{grid-template-columns:minmax(0,1fr);gap:14px}
+  .kimih-canvas-wrap{max-width:260px;margin-inline:auto;width:100%}
+  .term-body{font-size:.72rem;padding:13px 13px 4px;min-height:228px}
+  .term-hint{display:none}
+  .cmd-pill{align-items:flex-start}
+  .cmd-pill .cmd-prompt{line-height:1.65}
+  .cmd-pill code{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.65}
+  .state-chips button{padding:6px 11px;font-size:.7rem}
+  .os-card,.feat,.cmd-card{padding:20px}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+  .tabs button{width:100%;min-width:0;padding:10px 8px;font-size:.84rem}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:360px){
+  .topbar-inner{width:calc(100% - 20px);gap:6px}
+  .brand{gap:8px}
+  .brand img{width:30px;height:30px}
+  .brand-name{font-size:.92rem}
+  .top-actions{gap:6px}
+  .icon-btn{width:38px;height:38px}
+  .top-actions .btn-small{min-height:38px;padding:8px 10px;font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html.js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="Skola Qyal — torna all'app">
+      <img src="icon.png" width="34" height="34" alt="">
+      <span class="brand-name">Skola <b>Qyal</b></span>
+    </a>
+    <nav class="topnav" aria-label="Navigazione pagina">
+      <a href="#funzioni">Funzioni</a>
+      <a href="#download">Download</a>
+      <a href="#guida">Guida</a>
+      <a href="#comandi">Comandi</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambia tema chiaro/scuro" title="Cambia tema">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a class="btn btn-small btn-ghost" href="https://chatbot.skola-app.org">Apri ChatBot</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="anteprima">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Skola Qyal · v1.0.0 · Rust · GPL v3</span>
+        <h1>Il tuo agente di coding <span class="grad">vive nel terminale.</span></h1>
+        <p class="lead">Tutto il mondo di Skola ChatBot sulla riga di comando: chat, ricerca web, memoria, immagini, video, musica e voce — più tool veri per leggere, scrivere ed eseguire codice. <strong>Jyaq</strong> sceglie il modello giusto, <strong>Kimih</strong> pensa e scrive insieme a te.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" id="heroDownload" href="downloads/skola-qyal-linux.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span id="heroDownloadLabel">Scarica per Linux</span>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#guida">Guida all'installazione</a>
+        </div>
+        <div class="cmd-pill">
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code id="heroCommand">unzip skola-qyal-linux.zip &amp;&amp; cd skola-qyal-linux &amp;&amp; ./install.sh</code>
+          <button type="button" class="copy-btn" data-copy-target="heroCommand" aria-label="Copia il comando di installazione">Copia</button>
+        </div>
+        <ul class="hero-chips" aria-label="Punti di forza">
+          <li>Jyaq fusion router</li>
+          <li>10 tool workspace</li>
+          <li>Kimih incluso</li>
+          <li>TUI + <code>--plain</code></li>
+          <li>Endpoint locale</li>
+        </ul>
+      </div>
+
+      <div class="hero-demo" aria-label="Demo animata di Skola Qyal con Kimih">
+        <div class="demo-glow" aria-hidden="true"></div>
+        <div class="term">
+          <div class="term-bar" aria-hidden="true">
+            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+            <span class="term-title">skola-qyal — ~/progetto</span>
+            <span class="term-badge">TUI</span>
+          </div>
+          <div class="term-body" id="termBody" aria-hidden="true">
+            <div class="tl dim on" id="lnBanner">Skola Qyal 1.0.0 — workspace: ~/progetto</div>
+            <div class="tl" id="lnUser"><span class="t-user">▎ Tu</span><span id="lnUserText"></span></div>
+            <div class="tl route" id="lnRoute"><span class="spin">✦</span> <span id="lnRouteText"></span></div>
+            <div class="tl reply" id="lnReply"><span class="t-text" id="lnReplyText"></span><span class="t-caret" id="replyCaret"></span></div>
+            <div class="tl tool" id="lnTool1"></div>
+            <div class="tl tool" id="lnTool2"></div>
+            <div class="tl tool" id="lnTool3"></div>
+            <div class="tl reply" id="lnReply2"><span class="t-text" id="lnReply2Text"></span></div>
+            <div class="tl happy" id="lnHappy"><span class="t-happy">✦</span> <span id="lnHappyText"></span></div>
+          </div>
+          <div class="term-input" aria-hidden="true">
+            <span class="t-prompt">›</span>
+            <span class="term-typed" id="termTyped"></span><span class="t-caret" id="inputCaret"></span>
+            <span class="term-hint" id="termHint">Invio invia · / comandi</span>
+          </div>
+        </div>
+
+        <div class="kimih-dock">
+          <div class="kimih-canvas-wrap">
+            <canvas id="kimihCanvas" width="432" height="240" role="img" aria-label="Kimih, il gatto pixel di Skola Qyal"></canvas>
+          </div>
+          <div class="kimih-info">
+            <div class="kimih-head">
+              <span class="kimih-dot" id="kimihDot" aria-hidden="true"></span>
+              <strong id="kimihTitle">Kimih è pronto</strong>
+              <span class="kimih-state-tag" id="kimihStateTag">Idle</span>
+            </div>
+            <p id="kimihDesc">Ti fa compagnia mentre chatti con Jyaq.</p>
+            <div class="state-chips" id="stateChips" role="group" aria-label="Anteprima stati di Kimih">
+              <button type="button" data-state="Auto" class="active">Auto</button>
+              <button type="button" data-state="Idle">Idle</button>
+              <button type="button" data-state="Thinking">Thinking</button>
+              <button type="button" data-state="Writing">Writing</button>
+              <button type="button" data-state="Working">Working</button>
+              <button type="button" data-state="Happy">Happy</button>
+              <button type="button" data-state="Error">Error</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOAD ============ -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Download</span>
+        <h2>Pronto per il tuo terminale.</h2>
+        <p>Scegli il sistema operativo e scarica il pacchetto. Su Linux trovi il binario <code>x86_64</code> già compilato; i pacchetti Windows e macOS includono il sorgente completo, l'installer che compila con Rust e <code>README.txt</code> con lo script per installare Rust.</p>
+      </div>
+
+      <div class="os-grid">
+        <article class="os-card recommended reveal" id="card-linux" data-os="linux">
+          <div class="os-top">
+            <div class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="21" rx="9" ry="9.5" fill="currentColor"/><ellipse cx="16" cy="23" rx="5.4" ry="6.8" fill="#fff" opacity=".93"/><circle cx="16" cy="10.5" r="6" fill="currentColor"/><circle cx="13.6" cy="9.8" r="1.6" fill="#fff"/><circle cx="18.4" cy="9.8" r="1.6" fill="#fff"/><circle cx="14" cy="10.1" r=".7" fill="#2a1b33"/><circle cx="18" cy="10.1" r=".7" fill="#2a1b33"/><path d="M14.2 12.2h3.6L16 14.6Z" fill="#ffb84d"/><ellipse cx="11.3" cy="29.2" rx="3.2" ry="1.5" fill="#ffb84d"/><ellipse cx="20.7" cy="29.2" rx="3.2" ry="1.5" fill="#ffb84d"/><path d="M7.8 17.5c-2.2 1.8-2.6 4.5-1.7 6.7M24.2 17.5c2.2 1.8 2.6 4.5 1.7 6.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge os-badge badge-primary">Binario pronto · x86_64</span>
+          </div>
+          <h3>Linux</h3>
+          <p class="os-sub">Ubuntu, Fedora, Arch, Debian…</p>
+          <p class="os-desc">Eseguibile già compilato con <code>install.sh</code>: copia il binario in <code>~/.local/bin</code> e sei pronto.</p>
+          <ul class="os-meta">
+            <li>Contenuto: binario + installer</li>
+            <li>Dimensione: 2,1 MB</li>
+            <li>Nessuna dipendenza esterna; <code>ffmpeg</code> opzionale per i video</li>
+          </ul>
+          <a class="btn os-card-btn btn-primary btn-block" href="downloads/skola-qyal-linux.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Scarica per Linux
+          </a>
+          <details class="hash">
+            <summary>Mostra SHA-256</summary>
+            <code>641f0bc08e0a18f1fd9079e197390cb1fac0a5c6f498e84fca82ef5e81593ad5</code>
+          </details>
+        </article>
+
+        <article class="os-card reveal" id="card-windows" data-os="windows">
+          <div class="os-top">
+            <div class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.5 10.5 3.3v8.2H2V4.5Zm9.5-1.35L22 1.7v9.8h-10.5V3.15ZM2 12.5h8.5v8.2L2 19.5v-7Zm9.5 0H22v9.8l-10.5-1.45V12.5Z"/></svg>
+            </div>
+            <span class="badge os-badge badge-tonal">Sorgente + installer</span>
+          </div>
+          <h3>Windows</h3>
+          <p class="os-sub">Windows 10 / 11 · x64</p>
+          <p class="os-desc">Codice sorgente completo, <code>Install.ps1</code> e <code>README.txt</code>: compila la release con Rust e aggiunge <code>skola-qyal</code> al PATH.</p>
+          <ul class="os-meta">
+            <li>Contenuto: sorgente + installer + <code>README.txt</code></li>
+            <li>Dimensione: 152 KB · richiede Rust (rustup)</li>
+            <li>Guida e script: <code>README.txt</code> + <code>installa-rust.bat</code> / <code>installa-rust.ps1</code></li>
+            <li>Compilazione locale, nessun eseguibile non firmato</li>
+          </ul>
+          <a class="btn os-card-btn btn-tonal btn-block" href="downloads/skola-qyal-windows.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Scarica per Windows
+          </a>
+          <details class="hash">
+            <summary>Mostra SHA-256</summary>
+            <code>f64fea023e8c993a30c981e8599cb6b151563be3f2d71055a64767368384ed98</code>
+          </details>
+        </article>
+
+        <article class="os-card reveal" id="card-macos" data-os="macos">
+          <div class="os-top">
+            <div class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            </div>
+            <span class="badge os-badge badge-tonal">Sorgente + installer</span>
+          </div>
+          <h3>macOS</h3>
+          <p class="os-sub">Intel e Apple Silicon</p>
+          <p class="os-desc">Codice sorgente completo, <code>install.command</code> e <code>README.txt</code>: compila la release con Rust e installa il binario in <code>~/.local/bin</code>.</p>
+          <ul class="os-meta">
+            <li>Contenuto: sorgente + installer + <code>README.txt</code></li>
+            <li>Dimensione: 151 KB · richiede Rust (rustup)</li>
+            <li>Guida e script: <code>README.txt</code> + <code>installa-rust.command</code></li>
+            <li>Serve Xcode Command Line Tools per il linker</li>
+          </ul>
+          <a class="btn os-card-btn btn-tonal btn-block" href="downloads/skola-qyal-macos.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Scarica per macOS
+          </a>
+          <details class="hash">
+            <summary>Mostra SHA-256</summary>
+            <code>95eb7a1ceb662f4ff4198f88e42a8819c16f5c25fa7a36df37088e1f15c02e4f</code>
+          </details>
+        </article>
+      </div>
+
+      <div class="os-foot reveal">
+        <strong>Perché Windows e macOS compilano in locale?</strong> I pacchetti includono tutto il codice sorgente, l'installer, <code>README.txt</code> e lo script per installare Rust: verificano Rust, compilano la release e installano il binario. Nessun eseguibile non firmato da scaricare: lo costruisci tu dai sorgenti, con le stesse garanzie del progetto open source.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUIDA ============ -->
+  <section class="section" id="guida">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Guida</span>
+        <h2>Dall'installazione al primo turno.</h2>
+        <p>Quattro passaggi, un terminale. Dopo l'installazione lancia <code>skola-qyal doctor</code> per verificare backend, chiavi e strumenti.</p>
+      </div>
+
+      <div class="guide-card reveal">
+        <div class="tabs" role="tablist" aria-label="Sistema operativo">
+          <button role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="true" data-tab="linux" type="button">Linux</button>
+          <button role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" data-tab="windows" tabindex="-1" type="button">Windows</button>
+          <button role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="false" data-tab="macos" tabindex="-1" type="button">macOS</button>
+          <button role="tab" id="tab-src" aria-controls="panel-src" aria-selected="false" data-tab="src" tabindex="-1" type="button">Da sorgente</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-linux" role="tabpanel" aria-labelledby="tab-linux">
+          <ol class="steps">
+            <li><strong>Scarica e scompatta</strong> <code>skola-qyal-linux.zip</code>.</li>
+            <li><strong>Esegui l'installer</strong> <code>./install.sh</code>: copia il binario in <code>~/.local/bin</code> (puoi cambiare cartella con <code>SKOLA_QYAL_PREFIX</code>).</li>
+            <li><strong>Verifica</strong> con <code>skola-qyal doctor</code>, poi lancia <code>skola-qyal</code> per aprire la TUI.</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-head"><span>Terminale · Linux</span><button type="button" class="copy-btn" data-copy-target="cmd-linux">Copia</button></div>
+            <pre><code id="cmd-linux">unzip skola-qyal-linux.zip
+cd skola-qyal-linux
+./install.sh
+skola-qyal doctor</code></pre>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></svg>
+            <span>Serve una distribuzione Linux <code>x86_64</code>. <code>ffmpeg</code> è opzionale e serve solo per montare i video: senza, Qyal crea uno slideshow HTML. Le chiavi API si passano via ambiente oppure con <code>/key</code> e <code>/endpoint</code>.</span>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows">
+          <ol class="steps">
+            <li><strong>Installa Rust</strong> con <code>installa-rust.bat</code> (o <code>installa-rust.ps1</code>): scarica rustup e installa la toolchain stabile MSVC. In alternativa segui <code>README.txt</code> e <a href="https://rustup.rs" target="_blank" rel="noopener">rustup.rs</a>.</li>
+            <li><strong>Estrai lo zip</strong> e apri PowerShell nella cartella <code>skola-qyal-windows</code>.</li>
+            <li><strong>Lancia l'installer</strong>: compila la release e copia <code>skola-qyal.exe</code> in <code>%LOCALAPPDATA%\SkolaQyal\bin</code>, aggiungendolo al PATH utente.</li>
+            <li><strong>Riapri il terminale</strong> e verifica con <code>skola-qyal doctor</code>, poi avvia <code>skola-qyal</code>.</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-head"><span>PowerShell · Windows</span><button type="button" class="copy-btn" data-copy-target="cmd-windows">Copia</button></div>
+            <pre><code id="cmd-windows">cd skola-qyal-windows
+powershell -ExecutionPolicy Bypass -File .\Install.ps1
+skola-qyal doctor</code></pre>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></svg>
+            <span>In alternativa puoi fare doppio clic su <code>install.bat</code>. Richiede Windows 10/11 e Rust stabile (per il linker servono le Visual Studio Build Tools con C++); <code>git</code> e <code>ffmpeg</code> sono opzionali e abilitano <code>/git</code> e il montaggio dei video.</span>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-macos" role="tabpanel" aria-labelledby="tab-macos">
+          <ol class="steps">
+            <li><strong>Installa gli strumenti</strong>: esegui <code>./installa-rust.command</code> (installa Xcode Command Line Tools se mancano e Rust via rustup) oppure segui <code>README.txt</code>; in alternativa <code>xcode-select --install</code> e Rust da <a href="https://rustup.rs" target="_blank" rel="noopener">rustup.rs</a>.</li>
+            <li><strong>Estrai lo zip</strong> ed entra nella cartella <code>skola-qyal-macos</code>.</li>
+            <li><strong>Lancia l'installer</strong> <code>./install.command</code>: compila la release e installa il binario in <code>~/.local/bin</code>.</li>
+            <li><strong>Verifica</strong> con <code>skola-qyal doctor</code>, poi avvia <code>skola-qyal</code>.</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-head"><span>Terminale · macOS</span><button type="button" class="copy-btn" data-copy-target="cmd-macos">Copia</button></div>
+            <pre><code id="cmd-macos">cd skola-qyal-macos
+chmod +x installa-rust.command install.command
+./installa-rust.command
+./install.command
+skola-qyal doctor</code></pre>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></svg>
+            <span>Se Rust è già presente puoi saltare <code>./installa-rust.command</code>. Se <code>~/.local/bin</code> non è nel PATH, <code>install.command</code> ti mostra la riga da aggiungere al tuo <code>~/.zshrc</code>. Il binario viene compilato sul tuo Mac, quindi non ha problemi di quarantena.</span>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-src" role="tabpanel" aria-labelledby="tab-src">
+          <ol class="steps">
+            <li><strong>Procura la cartella</strong> <code>skola-qyal</code>: è inclusa nei pacchetti Windows e macOS e nel progetto del sito.</li>
+            <li><strong>Compila la release</strong> con Rust stabile (edizione 2021).</li>
+            <li><strong>Avvia il binario</strong> e, se vuoi, esegui la suite di test.</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-head"><span>Terminale · da sorgente</span><button type="button" class="copy-btn" data-copy-target="cmd-src">Copia</button></div>
+            <pre><code id="cmd-src">cd skola-qyal
+cargo build --release
+./target/release/skola-qyal doctor
+cargo test --release</code></pre>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></svg>
+            <span>Su Windows il binario si trova in <code>target\release\skola-qyal.exe</code>. La build non richiede servizi esterni: il client HTTP usa <code>rustls</code> e non dipende da OpenSSL.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNZIONI ============ -->
+  <section class="section" id="funzioni">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Funzioni</span>
+        <h2>Tutto Skola ChatBot, più il tuo codice.</h2>
+        <p>Le stesse capacità del sito, ripensate per il terminale e per lavorare davvero sul progetto: ogni strumento chiede il tuo permesso prima di toccare file o eseguire comandi.</p>
+      </div>
+
+      <div class="bento">
+        <article class="feat span-7 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+          </div>
+          <h3>Jyaq fusion router</h3>
+          <p>Jyaq analizza ogni richiesta e sceglie il modello e il livello di ragionamento più adatti — coding, ragionamento, visione, voce — con fallback automatici tra backend. Puoi lasciarlo decidere o forzare tutto con <strong>/model</strong> e <strong>/think</strong>.</p>
+          <div class="feat-tags"><code>/model</code><code>/models</code><code>/think</code><code>--endpoint</code><code>--model</code></div>
+        </article>
+
+        <article class="feat kimih-feat span-5 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.5" r="2"/><circle cx="19" cy="8.5" r="2"/><circle cx="3.5" cy="8.5" r="2"/><path d="M7 19.5c-2.8 0-4.3-7.2 3.7-7.2s6.5 7.2 3.7 7.2c-1.7 0-2.1-1.1-3.7-1.1s-2 1.1-3.7 1.1Z"/></svg>
+          </div>
+          <h3>Kimih, il gatto pixel</h3>
+          <p>Disegnato a mezzi blocchi nella TUI: pensa quando Jyaq pensa, scrive quando Jyaq scrive, lavora con i tool, esulta a fine turno. Se preferisci il terminale essenziale, <strong>/mascot off</strong> lo nasconde.</p>
+          <div class="feat-mini-kimih">
+            <canvas id="kimihMini" width="216" height="120" aria-hidden="true"></canvas>
+            <span>Sei stati sincronizzati con Jyaq.<br>Provali nella demo qui sopra.</span>
+          </div>
+        </article>
+
+        <article class="feat span-5 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>
+          </div>
+          <h3>Tool veri per il workspace</h3>
+          <p>Legge, scrive e modifica file, cerca nel codice, esplora cartelle, esegue comandi e <strong>git</strong>, scarica pagine e cerca sul web. Tutto confinato nella cartella di lavoro, con backup automatici e approvazione <strong>Sì / No / Sempre</strong>.</p>
+          <div class="feat-tags"><code>/read</code><code>/write</code><code>/edit</code><code>/grep</code><code>/run</code><code>/git</code><code>/approvals</code></div>
+        </article>
+
+        <article class="feat span-7 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V7a2 2 0 0 1 2-2Z"/><path d="M8 10h8m-8 3h5"/></svg>
+          </div>
+          <h3>Tutta la chat del sito</h3>
+          <p>Chat salvate, temporanee e fissate, memoria persistente, allegati, esportazione del trascritto, lingua automatica, istruzioni personalizzate e ricerca web con fonti. Jyaq sceglie anche quando cercare online, oppure lo forzi con <strong>/search</strong>.</p>
+          <div class="feat-tags"><code>/chats</code><code>/temp</code><code>/memory</code><code>/attach</code><code>/search</code><code>/lang</code><code>/system</code></div>
+        </article>
+
+        <article class="feat span-4 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+          </div>
+          <h3>Immagini, video, musica e voce</h3>
+          <p>Genera immagini, brevi video montati con ffmpeg, melodie WAV sintetizzate in Rust e voce in MP3. Le modalità sticky con <strong>/mode</strong> lasciano che sia il prossimo messaggio a scegliere cosa creare; <strong>/mode codice</strong> e <strong>/mode avanzati</strong> limitano Jyaq ai modelli CODE/frontier.</p>
+          <div class="feat-tags"><code>/image</code><code>/video</code><code>/music</code><code>/tts</code><code>/mode</code></div>
+        </article>
+
+        <article class="feat span-4 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5m8 10h8"/></svg>
+          </div>
+          <h3>TUI curata, oppure <code>--plain</code></h3>
+          <p>Interfaccia a schermo intero con autocompletamento, cronologia, scorrimento della chat con rotellina o PgUp/PgDn, temi scuro/chiaro e modale di approvazione. Fino a <strong>5 tab indipendenti</strong> (chat, modello e modalità propri) lavorano in parallelo con vista double-tab e tiling. Puoi controllare tutto anche con il <strong>mouse</strong>: clic su tab e pannelli, pulsanti <strong>+ Nuova / ▦ Tiling / × Chiudi</strong>, suggerimenti, cursore dell'input e <strong>Sì / No / Sempre</strong>, con rotellina sul pannello sotto il puntatore. Con <strong>skola-qyal shell-init fish|bash</strong> integri i comandi <strong>ai</strong> e <strong>?</strong> direttamente in Fish/Bash, con directory, ultimo comando/exit code e pipe come contesto. Per pipe, script e SSH minimali c'è la modalità <strong>--plain</strong>, più i prompt singoli e l'output JSON.</p>
+          <div class="feat-tags"><code>--plain</code><code>-p</code><code>--json</code><code>/theme</code><code>/tab</code><code>mouse</code><code>shell-init</code><code>ai</code></div>
+        </article>
+
+        <article class="feat span-4 reveal">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Apri, locale e senza segreti</h3>
+          <p>Codice open source sotto <strong>GNU GPL v3</strong>, nessuna chiave hardcoded: le credenziali restano nell'ambiente o nella configurazione locale. Puoi puntare a un endpoint OpenAI-compatibile come Ollama, LM Studio o vLLM e lavorare completamente offline.</p>
+          <div class="feat-tags"><code>/endpoint</code><code>/config</code><code>/doctor</code><code>GPL v3</code></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMANDI ============ -->
+  <section class="section" id="comandi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Comandi</span>
+        <h2>Poche parole, tanti comandi.</h2>
+        <p>Gli stessi comandi funzionano nella TUI e in modalità <code>--plain</code>. Digita <code>/</code> per l'autocompletamento.</p>
+      </div>
+
+      <div class="cmd-grid">
+        <div class="cmd-card reveal">
+          <h3>Slash command più usati</h3>
+          <div class="cmd-list">
+            <div><code>/code &lt;istruzione&gt;</code><span>turno di coding con i tool</span></div>
+            <div><code>/search &lt;query&gt;</code><span>ricerca web con fonti</span></div>
+            <div><code>/image &lt;prompt&gt;</code><span>genera un'immagine</span></div>
+            <div><code>/video &lt;prompt&gt;</code><span>genera un video</span></div>
+            <div><code>/music &lt;prompt&gt;</code><span>compone una melodia WAV</span></div>
+            <div><code>/tts &lt;testo&gt;</code><span>sintetizza la voce</span></div>
+            <div><code>/memory add &lt;testo&gt;</code><span>salva un ricordo</span></div>
+            <div><code>/model [id|auto]</code><span>forza o libera il modello</span></div>
+            <div><code>/think [livello]</code><span>livello di ragionamento</span></div>
+            <div><code>/agent on|off</code><span>attiva i tool del workspace</span></div>
+            <div><code>/attach &lt;file&gt;</code><span>allega file o immagini</span></div>
+            <div><code>/tree</code> <code>/grep</code> <code>/find</code><span>esplora e cerca nel codice</span></div>
+            <div><code>/new</code><span>inizia una nuova chat</span></div>
+            <div><code>/temp</code><span>chat temporanea non salvata</span></div>
+            <div><code>/chats</code><span>elenca le chat salvate</span></div>
+            <div><code>/open &lt;n&gt;</code><span>apre una chat salvata</span></div>
+            <div><code>/export</code><span>esporta il trascritto in .txt</span></div>
+            <div><code>/mode [testo|codice|avanzati|…]</code><span>modalità sticky o modelli limitati</span></div>
+            <div><code>/tab [new|close|tile]</code><span>fino a 5 tab indipendenti in tiling, cliccabili col mouse</span></div>
+            <div><code>/approvals ask|auto</code><span>politica di conferma</span></div>
+            <div><code>/doctor</code><span>diagnostica backend e strumenti</span></div>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></svg>
+            <span>L'elenco completo, con descrizione e stato corrente, è in <code>/help</code>. I comandi senza argomenti mostrano o alternano l'impostazione; funzionano allo stesso modo nella TUI e in <code>--plain</code>.</span>
+          </div>
+        </div>
+
+        <div class="cmd-card reveal">
+          <h3>Scorciatoie TUI</h3>
+          <div class="keys-list">
+            <div><span class="kbd">Invio</span><span>invia il messaggio o esegue il comando</span></div>
+            <div><span class="kbd">Esc</span><span>annulla il turno o pulisce l'input</span></div>
+            <div><span class="kbd">Ctrl+C</span><span>annulla il turno; a terminale fermo esce</span></div>
+            <div><span class="kbd">Tab ↑↓</span><span>completa o scorri i comandi nella barra <code>/</code></span></div>
+            <div><span class="kbd">PgUp PgDn</span><span>oppure la rotellina: scorrono la conversazione</span></div>
+            <div><span class="kbd">Ctrl+A/E</span><span>inizio e fine riga</span></div>
+            <div><span class="kbd">Ctrl+U/K/W</span><span>taglia, cancella fino alla fine, elimina parola</span></div>
+            <div><span class="kbd">Ctrl+T Ctrl+X</span><span>apre una nuova tab o chiude quella attiva</span></div>
+            <div><span class="kbd">Alt+1…5 Alt+←→</span><span>cambia tab attiva</span></div>
+            <div><span class="kbd">Ctrl+←→ Ctrl+PgUp PgDn</span><span>cambiano tab anche se Alt non viene inviato dal terminale</span></div>
+            <div><span class="kbd">Ctrl+G</span><span>attiva/disattiva il tiling (double-tab con 2 tab)</span></div>
+            <div><span class="kbd">Mouse</span><span>clic su tab, pannelli, + / ▦ / ×, suggerimenti, input e Sì/No/Sempre; rotellina sul pannello</span></div>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Ogni scrittura, modifica o comando mostra un'anteprima e attende <strong>s</strong> Sì, <strong>n</strong> No o <strong>a</strong> Sempre per la sessione, oppure un clic sui pulsanti <strong>Sì / No / Sempre</strong>. <code>-y</code> approva tutto automaticamente quando sai cosa stai facendo.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Domande frequenti.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Skola Qyal è gratuito?</summary>
+          <div class="faq-body">Sì: è open source sotto licenza GNU GPL v3, senza abbonamenti. I backend gratuiti (come Pollinations) hanno limiti di richieste; puoi aggiungere una chiave Gemini o una chiave segreta Pollinations, oppure collegare un modello locale con <code>/endpoint</code>.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Perché Windows e macOS richiedono Rust?</summary>
+          <div class="faq-body">I pacchetti per Windows e macOS contengono il codice sorgente completo, un installer (<code>Install.ps1</code> o <code>install.command</code>) e <code>README.txt</code> con la guida e lo script per installare Rust (<code>installa-rust.bat</code>/<code>installa-rust.ps1</code> o <code>installa-rust.command</code>): l'installer verifica che Rust sia installato, compila la release e copia il binario nel PATH. In questo modo non scarichi eseguibili non firmati. Su Linux il binario <code>x86_64</code> è già incluso nel pacchetto.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Dove salva chat, memoria e file generati?</summary>
+          <div class="faq-body">Nella cartella dati locale: <code>~/.local/share/skola-qyal</code> su Linux, <code>~/Library/Application Support/skola-qyal</code> su macOS, <code>%APPDATA%\skola-qyal</code> su Windows. Puoi cambiarla con la variabile <code>SKOLA_QYAL_HOME</code>. Le chat temporanee non vengono salvate su disco; i dati vengono inviati solo ai backend AI che scegli.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Posso usare un modello locale come Ollama o LM Studio?</summary>
+          <div class="faq-body">Sì. Avvia il server OpenAI-compatibile e indica l'URL completo dell'endpoint chat, per esempio: <code>skola-qyal --endpoint http://localhost:11434/v1/chat/completions --model qwen2.5-coder:7b</code>. In chat puoi anche usare <code>/endpoint &lt;url&gt; [modello]</code> e <code>/endpoint off</code> per tornare a Jyaq. Con un endpoint personale non viene inviato nulla agli altri backend.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Serve ffmpeg o qualche altra dipendenza?</summary>
+          <div class="faq-body">No. Il binario è autosufficiente: <code>ffmpeg</code> serve solo per montare i frame in MP4 nel comando <code>/video</code> (senza, viene creato uno slideshow HTML). <code>git</code> è usato solo dal comando <code>/git</code>. Musica WAV, immagini, TTS, PDF e DOCX funzionano senza strumenti esterni.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Come nascondo Kimih?</summary>
+          <div class="faq-body">Avvia con <code>skola-qyal --no-mascot</code> oppure usa <code>/mascot off</code> in chat; per riattivarlo <code>/mascot on</code>. Su terminali piccoli Kimih passa automaticamente a una faccina compatta.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Come ottengo una chiave API?</summary>
+          <div class="faq-body">Per Gemini crea una chiave su Google AI Studio e impostala in <code>GEMINI_API_KEY</code>. Per Pollinations crea una chiave segreta su <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener">enter.pollinations.ai/keys</a> e impostala in <code>POLLINATIONS_API_KEY</code> (le chiavi <code>pk_…</code> sono pubbliche e non autenticano). Puoi anche usare <code>/key set &lt;chiave&gt;</code>. Non condividere mai le chiavi e non inserirle nei file del progetto.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><img src="icon.png" alt=""><span>Skola Qyal</span></div>
+    <nav class="footer-links" aria-label="Link utili">
+      <a href="https://chatbot.skola-app.org">Skola ChatBot</a>
+      <a href="news.html">Novità</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Termini</a>
+      <a href="LICENSE" target="_blank" rel="noopener">Licenza GPL v3</a>
+    </nav>
+    <p class="footer-note">Skola Qyal 1.0.0 · Agente di coding da terminale scritto in Rust con Jyaq e Kimih · Distribuito sotto GNU General Public License v3.0 · Skola ChatBot è un'AI e può commettere errori: verifica sempre ciò che genera.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ================= TEMA ================= */
+  var themeMeta = $('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    var resolved = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', resolved);
+    if (themeMeta) themeMeta.setAttribute('content', resolved === 'light' ? '#fff8f8' : '#0b080d');
+    var btn = $('#themeToggle');
+    if (btn) btn.setAttribute('aria-label', resolved === 'light' ? 'Passa al tema scuro' : 'Passa al tema chiaro');
+  }
+  var themeToggle = $('#themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('nyra_theme', next); } catch (e) {}
+      applyTheme(next);
+    });
+  }
+  applyTheme(root.getAttribute('data-theme'));
+
+  /* ================= RILEVAMENTO OS ================= */
+  var PLATFORMS = {
+    linux: {
+      name: 'Linux',
+      href: 'downloads/skola-qyal-linux.zip',
+      command: 'unzip skola-qyal-linux.zip && cd skola-qyal-linux && ./install.sh'
+    },
+    windows: {
+      name: 'Windows',
+      href: 'downloads/skola-qyal-windows.zip',
+      command: 'powershell -ExecutionPolicy Bypass -File .\\Install.ps1'
+    },
+    macos: {
+      name: 'macOS',
+      href: 'downloads/skola-qyal-macos.zip',
+      command: 'unzip skola-qyal-macos.zip && cd skola-qyal-macos && chmod +x install.command && ./install.command'
+    }
+  };
+  function detectOS() {
+    try {
+      var uad = navigator.userAgentData;
+      var plat = (uad && uad.platform) || navigator.platform || '';
+      var all = (plat + ' ' + (navigator.userAgent || '')).toLowerCase();
+      if (all.indexOf('win') !== -1) return 'windows';
+      if (all.indexOf('mac') !== -1 || all.indexOf('iphone') !== -1 || all.indexOf('ipad') !== -1 || all.indexOf('ipod') !== -1) return 'macos';
+      if (all.indexOf('linux') !== -1 || all.indexOf('x11') !== -1 || all.indexOf('cros') !== -1) return 'linux';
+    } catch (e) {}
+    return 'linux';
+  }
+  var currentOS = detectOS();
+
+  function applyOS(os) {
+    var info = PLATFORMS[os];
+    if (!info) return;
+    currentOS = os;
+    var heroBtn = $('#heroDownload');
+    if (heroBtn) { heroBtn.setAttribute('href', info.href); heroBtn.setAttribute('download', ''); }
+    var heroLabel = $('#heroDownloadLabel');
+    if (heroLabel) heroLabel.textContent = 'Scarica per ' + info.name;
+    var heroCmd = $('#heroCommand');
+    if (heroCmd) heroCmd.textContent = info.command;
+    $$('.os-card').forEach(function (card) {
+      var rec = card.getAttribute('data-os') === os;
+      card.classList.toggle('recommended', rec);
+      $$('.os-badge', card).forEach(function (b) { b.classList.toggle('badge-primary', rec); b.classList.toggle('badge-tonal', !rec); });
+      $$('.os-card-btn', card).forEach(function (b) { b.classList.toggle('btn-primary', rec); b.classList.toggle('btn-tonal', !rec); });
+    });
+  }
+
+  /* ================= COPY ================= */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function flashCopy(btn) {
+    if (!btn) return;
+    var original = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', original);
+    btn.textContent = 'Copiato ✓';
+    btn.classList.add('done');
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 1600);
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-copy-target]') : null;
+    if (!btn) return;
+    var target = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!target) return;
+    copyText(target.textContent || '').then(function (ok) {
+      if (ok) flashCopy(btn);
+      else {
+        var original = btn.textContent;
+        btn.textContent = 'Seleziona e copia';
+        setTimeout(function () { btn.textContent = original; }, 1800);
+      }
+    });
+  });
+
+  /* ================= TAB GUIDA ================= */
+  var tabButtons = $$('.tabs [role="tab"]');
+  function activateTab(name, focus) {
+    var found = false;
+    tabButtons.forEach(function (btn) {
+      var on = btn.getAttribute('data-tab') === name;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('active', on);
+      if (on) {
+        found = true;
+        if (focus) btn.focus();
+      }
+    });
+    return found;
+  }
+  tabButtons.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () { activateTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function (ev) {
+      var next = idx;
+      if (ev.key === 'ArrowRight') next = (idx + 1) % tabButtons.length;
+      else if (ev.key === 'ArrowLeft') next = (idx - 1 + tabButtons.length) % tabButtons.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = tabButtons.length - 1;
+      else return;
+      ev.preventDefault();
+      activateTab(tabButtons[next].getAttribute('data-tab'), true);
+    });
+  });
+
+  /* ================= REVEAL ON SCROLL ================= */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ================= KIMIH — PORT FEDELE DI kimih.rs =================
+     Griglia 36×20 pixel, stessi colori e stesse animazioni della TUI Rust. */
+  var K = {
+    GRID_W: 36, PIXEL_H: 20,
+    CARD: [246, 240, 250], CARD_EDGE: [228, 217, 236], SHADOW: [232, 223, 239],
+    DARK: [58, 51, 64], DARK_HI: [78, 69, 88],
+    PINK: [255, 143, 163], PINK_HI: [255, 190, 203], PINK_SOFT: [255, 176, 190],
+    PURPLE: [164, 140, 214], PURPLE_HI: [211, 182, 255], PURPLE_SOFT: [206, 190, 236],
+    SCREEN: [36, 30, 40], MIDNIGHT: [45, 38, 56],
+    LAPTOP: [124, 107, 176], LAPTOP_HI: [160, 145, 208], LAPTOP_LO: [96, 83, 146],
+    MINT: [126, 224, 163], GOLD: [255, 211, 110], WHITE: [255, 255, 255],
+    TEAR: [143, 211, 255], SPIN_IDLE: [221, 211, 230]
+  };
+  function KCanvas() { this.w = K.GRID_W; this.h = K.PIXEL_H; this.px = new Array(this.w * this.h); for (var i = 0; i < this.px.length; i++) this.px[i] = null; }
+  KCanvas.prototype.set = function (x, y, c) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.px[y * this.w + x] = c; };
+  KCanvas.prototype.clear = function (x, y) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.px[y * this.w + x] = null; };
+  KCanvas.prototype.rect = function (x, y, w, h, c) { for (var yy = y; yy < y + h; yy++) for (var xx = x; xx < x + w; xx++) this.set(xx, yy, c); };
+
+  function kDrawCard(c) {
+    c.rect(0, 0, K.GRID_W, K.PIXEL_H, K.CARD);
+    for (var x = 2; x < K.GRID_W - 2; x++) { c.set(x, 0, K.CARD_EDGE); c.set(x, K.PIXEL_H - 1, K.CARD_EDGE); }
+    for (var y = 2; y < K.PIXEL_H - 2; y++) { c.set(0, y, K.CARD_EDGE); c.set(K.GRID_W - 1, y, K.CARD_EDGE); }
+    [[0,0],[1,0],[0,1],[35,0],[34,0],[35,1],[0,19],[1,19],[0,18],[35,19],[34,19],[35,18]].forEach(function (p) { c.clear(p[0], p[1]); });
+  }
+  function kDrawCat(c) {
+    c.rect(3, 19, 22, 1, K.SHADOW);
+    // orecchie
+    c.rect(7, 0, 2, 1, K.DARK); c.rect(19, 0, 2, 1, K.DARK);
+    c.rect(6, 1, 4, 1, K.DARK); c.rect(7, 1, 2, 1, K.PINK);
+    c.rect(18, 1, 4, 1, K.DARK); c.rect(19, 1, 2, 1, K.PINK);
+    c.rect(5, 2, 6, 1, K.DARK); c.rect(7, 2, 2, 1, K.PINK);
+    c.rect(17, 2, 6, 1, K.DARK); c.rect(19, 2, 2, 1, K.PINK);
+    // testa
+    c.rect(5, 3, 18, 1, K.DARK);
+    c.rect(4, 4, 20, 3, K.DARK);
+    c.rect(3, 7, 22, 4, K.DARK);
+    c.rect(4, 11, 20, 1, K.DARK);
+    c.rect(5, 12, 18, 1, K.DARK);
+    c.rect(6, 13, 16, 1, K.DARK);
+    // corpo
+    c.rect(8, 14, 12, 1, K.DARK);
+    c.rect(7, 15, 14, 2, K.DARK);
+    c.rect(6, 17, 16, 1, K.DARK);
+    c.rect(6, 18, 6, 2, K.DARK);
+    c.rect(16, 18, 6, 2, K.DARK);
+    // riflessi
+    c.rect(7, 4, 3, 1, K.DARK_HI);
+    c.rect(5, 5, 2, 1, K.DARK_HI);
+    c.rect(8, 15, 2, 1, K.DARK_HI);
+    c.set(7, 16, K.DARK_HI);
+  }
+  function kDrawTail(c, phase) {
+    c.rect(21, 16, 2, 2, K.DARK);
+    if (phase === 0) {
+      c.rect(23, 15, 2, 2, K.DARK); c.rect(24, 13, 2, 2, K.DARK); c.rect(25, 11, 2, 2, K.DARK); c.set(25, 11, K.DARK_HI);
+    } else if (phase === 1) {
+      c.rect(23, 16, 2, 2, K.DARK); c.rect(25, 15, 2, 2, K.DARK); c.rect(26, 13, 2, 2, K.DARK); c.rect(27, 11, 2, 2, K.DARK); c.set(27, 11, K.DARK_HI);
+    } else {
+      c.rect(23, 15, 2, 2, K.DARK); c.rect(25, 13, 2, 2, K.DARK); c.rect(27, 12, 2, 2, K.DARK); c.set(27, 12, K.DARK_HI);
+    }
+  }
+  function kDrawTailDroop(c) {
+    c.rect(21, 16, 2, 2, K.DARK); c.rect(23, 17, 3, 2, K.DARK); c.rect(26, 18, 3, 1, K.DARK); c.set(28, 18, K.DARK_HI);
+  }
+  function kBlush(c) { c.rect(4, 10, 2, 1, K.PINK_SOFT); c.rect(22, 10, 2, 1, K.PINK_SOFT); }
+  function kEyesHappy(c) {
+    c.set(7, 8, K.CARD); c.set(8, 8, K.CARD); c.set(6, 9, K.CARD); c.set(9, 9, K.CARD);
+    c.set(19, 8, K.CARD); c.set(20, 8, K.CARD); c.set(18, 9, K.CARD); c.set(21, 9, K.CARD);
+  }
+  function kEyesOpenAt(c, top) {
+    [6, 19].forEach(function (base) {
+      c.rect(base, top, 3, 1, K.CARD);
+      c.rect(base, top + 2, 3, 1, K.CARD);
+      c.set(base, top + 1, K.CARD);
+      c.set(base + 2, top + 1, K.CARD);
+    });
+  }
+  function kEyesSad(c) {
+    [[6,7],[7,7],[7,8],[8,8],[8,9],[9,9],[21,7],[20,7],[20,8],[19,8],[19,9],[18,9]].forEach(function (p) { c.set(p[0], p[1], K.CARD); });
+  }
+  function kMouthW(c) { [[12,10],[14,10],[16,10],[13,11],[15,11]].forEach(function (p) { c.set(p[0], p[1], K.CARD); }); }
+  function kMouthO(c) { c.rect(13, 10, 2, 2, K.CARD); }
+  function kMouthFlat(c) { c.rect(13, 11, 2, 1, K.CARD); }
+  function kMouthFrown(c) { [[13,11],[14,11],[12,12],[15,12]].forEach(function (p) { c.set(p[0], p[1], K.CARD); }); }
+  function kThoughtBubbles(c, cyc) {
+    var bob = Math.floor(cyc / 4) % 2;
+    var pulse = Math.floor(cyc / 3) % 2;
+    c.rect(25, 10, 2, 2, K.PINK_SOFT);
+    c.rect(27, 6, 3, 1, K.PURPLE);
+    c.rect(26, 7, 5, 2, K.PURPLE);
+    c.rect(27, 9, 3, 1, K.PURPLE);
+    c.rect(27, 7, 2, 1, K.PURPLE_HI);
+    var y0 = 1 + bob;
+    c.rect(30, y0, 5, 1, K.PINK);
+    c.rect(29, y0 + 1, 7, 3, K.PINK);
+    c.rect(30, y0 + 4, 5, 1, K.PINK);
+    c.rect(30, y0 + 1, 2, 1, K.PINK_HI);
+    if (pulse === 0) c.set(34, y0 + 4, K.PINK_SOFT);
+    else { c.set(29, y0 + 3, K.PINK_SOFT); c.set(35, y0 + 1, K.PINK_SOFT); }
+    c.set(32 + pulse, y0 + 2, K.CARD);
+  }
+  function kDrawLaptop(c, typ) {
+    c.rect(25, 11, 10, 7, K.LAPTOP);
+    [[25,11],[34,11],[25,17],[34,17]].forEach(function (p) { c.set(p[0], p[1], K.CARD); });
+    c.rect(26, 11, 8, 1, K.LAPTOP_HI);
+    c.rect(26, 12, 8, 5, K.SCREEN);
+    c.rect(23, 18, 11, 2, K.LAPTOP);
+    c.rect(23, 18, 11, 1, K.LAPTOP_HI);
+    c.rect(24, 19, 10, 1, K.LAPTOP_LO);
+    if (typ === 0) {
+      c.rect(27, 12, 3, 1, K.PURPLE_HI); c.set(30, 12, K.PINK);
+    } else if (typ === 1) {
+      c.rect(27, 12, 5, 1, K.PURPLE_HI); c.rect(27, 13, 2, 1, K.MINT); c.set(29, 13, K.PINK);
+    } else if (typ === 2) {
+      c.rect(27, 12, 4, 1, K.PINK); c.rect(27, 13, 6, 1, K.PURPLE_HI); c.rect(27, 14, 1, 1, K.GOLD); c.set(28, 14, K.PINK);
+    } else {
+      c.rect(27, 12, 6, 1, K.PURPLE_HI); c.rect(27, 13, 5, 1, K.MINT); c.rect(27, 14, 3, 1, K.GOLD); c.rect(27, 15, 4, 1, K.PINK); c.set(31, 15, K.WHITE);
+    }
+  }
+  function kDrawTerminal(c, scroll) {
+    c.rect(25, 11, 10, 7, K.MIDNIGHT);
+    [[25,11],[34,11],[25,17],[34,17]].forEach(function (p) { c.set(p[0], p[1], K.CARD); });
+    c.rect(26, 11, 8, 1, K.PINK);
+    c.set(27, 11, K.CARD); c.set(29, 11, K.CARD);
+    c.rect(26, 12, 8, 5, K.SCREEN);
+    var lens = [5, 3, 6, 4, 2, 5];
+    var colors = [K.MINT, K.PURPLE_HI, K.PINK, K.GOLD, K.PURPLE_HI, K.PINK_SOFT];
+    for (var r = 0; r < 5; r++) {
+      var k = (r + scroll) % 6;
+      c.rect(27, 12 + r, lens[k], 1, colors[k]);
+    }
+    if (scroll % 2 === 0) c.rect(33, 16, 1, 1, K.WHITE);
+  }
+  function kDrawSpinner(c, phase) {
+    var dots = [[31,1],[33,2],[34,4],[33,6],[31,7],[29,6],[28,4],[29,2]];
+    dots.forEach(function (p, i) {
+      var d = (i + 8 - phase) % 8;
+      var color = d === 0 ? K.PINK : d === 1 ? K.PURPLE : d === 2 ? K.PURPLE_SOFT : K.SPIN_IDLE;
+      c.rect(p[0], p[1], 2, 2, color);
+    });
+    c.set(31, 4, K.LAPTOP); c.set(32, 4, K.LAPTOP); c.set(31, 5, K.LAPTOP); c.set(32, 5, K.LAPTOP);
+  }
+  function kColorMix(a, b, t) {
+    return [Math.trunc(a[0] * (1 - t) + b[0] * t), Math.trunc(a[1] * (1 - t) + b[1] * t), Math.trunc(a[2] * (1 - t) + b[2] * t)];
+  }
+  function kDrawStar(c, cx, cy, r, color) {
+    c.set(cx, cy, color);
+    for (var d = 1; d <= r; d++) { c.set(cx - d, cy, color); c.set(cx + d, cy, color); c.set(cx, cy - d, color); c.set(cx, cy + d, color); }
+    if (r >= 2) {
+      var diag = kColorMix(color, K.CARD, 0.45);
+      c.set(cx - 1, cy - 1, diag); c.set(cx + 1, cy - 1, diag); c.set(cx - 1, cy + 1, diag); c.set(cx + 1, cy + 1, diag);
+    }
+  }
+  function kDrawSparkles(c, cyc) {
+    var stars = [[2,3,2,K.GOLD],[32,2,2,K.PINK],[31,8,2,K.PURPLE],[2,9,1,K.PINK],[32,14,1,K.GOLD]];
+    var flip = Math.floor(cyc / 4) % 2;
+    stars.forEach(function (s, idx) {
+      var phase = (flip + idx) % 2;
+      var radius = phase === 0 ? s[2] : Math.max(s[2] - 1, 1);
+      kDrawStar(c, s[0], s[1], radius, s[3]);
+      if (phase === 1) c.set(s[0], s[1], K.WHITE);
+    });
+  }
+  function kBuildCanvas(state, frame) {
+    var c = new KCanvas();
+    kDrawCard(c);
+    if (state === 'Idle') {
+      var cyc = frame % 28;
+      var tail = cyc <= 6 ? 0 : cyc <= 13 ? 1 : cyc <= 20 ? 2 : 1;
+      kDrawTail(c, tail); kDrawCat(c); kBlush(c);
+      if (cyc === 22 || cyc === 23) kEyesOpenAt(c, 7); else kEyesHappy(c);
+      kMouthW(c);
+    } else if (state === 'Thinking') {
+      var tcyc = frame % 12;
+      var ttail = tcyc <= 2 ? 0 : tcyc <= 5 ? 1 : tcyc <= 8 ? 2 : 1;
+      kDrawTail(c, ttail); kDrawCat(c); kBlush(c); kEyesOpenAt(c, 6); kMouthO(c);
+      kThoughtBubbles(c, tcyc);
+    } else if (state === 'Writing') {
+      var wcyc = frame % 12;
+      var typ = wcyc % 4;
+      var tap = Math.floor(wcyc / 2) % 2;
+      kDrawCat(c); kBlush(c); kEyesHappy(c); kMouthW(c);
+      c.rect(21, 16, 2, 2, K.DARK);
+      c.rect(21, 17 - tap, 3, 2, K.DARK);
+      c.set(22, 17 - tap, K.DARK_HI);
+      kDrawLaptop(c, typ);
+    } else if (state === 'Working') {
+      var workcyc = frame % 16;
+      var wtail = Math.floor(workcyc / 2) % 3;
+      kDrawTail(c, wtail); kDrawCat(c); kBlush(c); kEyesOpenAt(c, 7); kMouthFlat(c);
+      kDrawSpinner(c, frame % 8);
+      kDrawTerminal(c, frame % 6);
+    } else if (state === 'Happy') {
+      var hcyc = frame % 8;
+      kDrawTail(c, hcyc % 2 === 0 ? 2 : 0);
+      kDrawCat(c); kBlush(c); kEyesHappy(c); kMouthW(c);
+      kDrawSparkles(c, hcyc);
+    } else if (state === 'Error') {
+      var ecyc = frame % 12;
+      kDrawTailDroop(c); kDrawCat(c); kEyesSad(c); kMouthFrown(c);
+      var ty = 11 + (ecyc % 4);
+      c.rect(6, ty, 1, 2, K.TEAR);
+      c.set(6, ty + 2, [190, 230, 255]);
+    }
+    return c;
+  }
+  var kimihCanvas = $('#kimihCanvas');
+  var kimihMini = $('#kimihMini');
+  var ctxMain = kimihCanvas ? kimihCanvas.getContext('2d') : null;
+  var ctxMini = kimihMini ? kimihMini.getContext('2d') : null;
+  function kRender(ctx, canvas, state, frame) {
+    if (!ctx || !canvas) return;
+    var grid = kBuildCanvas(state, frame);
+    var scale = canvas.width / K.GRID_W;
+    ctx.fillStyle = 'rgb(246,240,250)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (var y = 0; y < K.PIXEL_H; y++) {
+      for (var x = 0; x < K.GRID_W; x++) {
+        var p = grid.px[y * K.GRID_W + x];
+        if (!p) continue;
+        ctx.fillStyle = 'rgb(' + p[0] + ',' + p[1] + ',' + p[2] + ')';
+        ctx.fillRect(x * scale, y * scale, scale, scale);
+      }
+    }
+  }
+
+  /* ================= DEMO: STATI KIMIH + TERMINALE ================= */
+  var STATES = {
+    Idle: { title: 'Kimih è pronto', desc: 'Ti fa compagnia mentre chatti con Jyaq.', color: '#ff8fa3' },
+    Thinking: { title: 'Kimih sta pensando…', desc: 'Jyaq analizza la richiesta e sceglie modello e ragionamento.', color: '#d3b6ff' },
+    Writing: { title: 'Kimih scrive…', desc: 'Jyaq sta scrivendo la risposta in streaming.', color: '#ff8fa3' },
+    Working: { title: 'Kimih lavora…', desc: 'I tool del workspace sono in esecuzione: file, ricerca, comandi.', color: '#ffd36e' },
+    Happy: { title: 'Kimih è felice!', desc: 'Turno completato: tutto è andato a buon fine.', color: '#7ee0a3' },
+    Error: { title: 'Kimih è triste…', desc: 'Qualcosa non ha funzionato: controlla il messaggio e riprova.', color: '#8fd3ff' }
+  };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var autoState = 'Idle';
+  var manualState = null;
+  var frame = 0;
+  var runId = 0;
+
+  var kimihDot = $('#kimihDot');
+  var kimihTitle = $('#kimihTitle');
+  var kimihStateTag = $('#kimihStateTag');
+  var kimihDesc = $('#kimihDesc');
+  var chipButtons = $$('#stateChips button');
+
+  function renderNow() {
+    var state = manualState || autoState;
+    kRender(ctxMain, kimihCanvas, state, frame);
+    kRender(ctxMini, kimihMini, state, frame);
+  }
+  function setChipsActive(value) {
+    chipButtons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-state') === value); });
+  }
+  function applyStateUI(state) {
+    var info = STATES[state] || STATES.Idle;
+    if (kimihDot) kimihDot.style.background = info.color;
+    if (kimihTitle) kimihTitle.textContent = info.title;
+    if (kimihStateTag) kimihStateTag.textContent = state;
+    if (kimihDesc) kimihDesc.textContent = info.desc;
+  }
+  function currentState() { return manualState || autoState; }
+  function setAutoState(state) {
+    if (autoState !== state) { autoState = state; if (!manualState) frame = 0; }
+    if (!manualState) { applyStateUI(state); setChipsActive('Auto'); }
+    renderNow();
+  }
+
+  var termBody = $('#termBody');
+  var lnBanner = $('#lnBanner'), lnUser = $('#lnUser'), lnUserText = $('#lnUserText');
+  var lnRoute = $('#lnRoute'), lnRouteText = $('#lnRouteText');
+  var lnReply = $('#lnReply'), lnReplyText = $('#lnReplyText'), replyCaret = $('#replyCaret');
+  var lnTool1 = $('#lnTool1'), lnTool2 = $('#lnTool2'), lnTool3 = $('#lnTool3');
+  var lnReply2 = $('#lnReply2'), lnReply2Text = $('#lnReply2Text');
+  var lnHappy = $('#lnHappy'), lnHappyText = $('#lnHappyText');
+  var termTyped = $('#termTyped'), inputCaret = $('#inputCaret');
+
+  var DEMO_PROMPT = 'Aggiungi i test per il carrello';
+  var DEMO_ROUTE = 'Jyaq · routing → coding · think medium';
+  var DEMO_REPLY1 = 'Controllo il carrello e la suite di test.';
+  var DEMO_REPLY2 = 'Aggiunti 12 test: tutti verdi.';
+  var DEMO_TOOLS = [
+    '<span class="t-ico">⚙</span> read_file · src/cart.js <span class="t-pill">letto</span>',
+    '<span class="t-ico">⚙</span> write_file · tests/cart.test.js <span class="t-pill">creato</span>',
+    '<span class="t-ico">⚙</span> run_command · npm test <span class="t-pill">12 passati</span>'
+  ];
+  var TOOL_PREVIEW = '<span class="t-ico">⚙</span> <span class="t-pill" style="opacity:.75">anteprima</span>';
+  function resetTerminal() {
+    lnUser.className = 'tl'; lnUserText.textContent = '';
+    lnRoute.className = 'tl route'; lnRouteText.textContent = '';
+    lnReply.className = 'tl reply'; lnReplyText.textContent = '';
+    lnTool1.className = 'tl tool'; lnTool1.innerHTML = TOOL_PREVIEW;
+    lnTool2.className = 'tl tool'; lnTool2.innerHTML = TOOL_PREVIEW;
+    lnTool3.className = 'tl tool'; lnTool3.innerHTML = TOOL_PREVIEW;
+    lnReply2.className = 'tl reply'; lnReply2Text.textContent = '';
+    lnHappy.className = 'tl happy'; lnHappyText.textContent = '';
+    termTyped.textContent = '';
+    if (inputCaret) inputCaret.hidden = false;
+    if (replyCaret) replyCaret.hidden = false;
+  }
+  function showFinalStatic() {
+    resetTerminal();
+    if (inputCaret) inputCaret.hidden = true;
+    lnUser.classList.add('on'); lnUserText.textContent = ' ' + DEMO_PROMPT;
+    lnRoute.classList.add('on'); lnRouteText.textContent = DEMO_ROUTE;
+    lnReply.classList.add('on'); lnReplyText.textContent = DEMO_REPLY1;
+    if (replyCaret) replyCaret.hidden = true;
+    lnTool1.innerHTML = DEMO_TOOLS[0]; lnTool1.classList.add('on');
+    lnTool2.innerHTML = DEMO_TOOLS[1]; lnTool2.classList.add('on');
+    lnTool3.innerHTML = DEMO_TOOLS[2]; lnTool3.classList.add('on');
+    lnReply2.classList.add('on'); lnReply2Text.textContent = DEMO_REPLY2;
+    lnHappy.classList.add('on'); lnHappyText.textContent = 'Fatto · 3 tool · 1,8s';
+    autoState = 'Happy';
+    applyStateUI('Happy');
+  }
+  function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function alive(id) { return id === runId; }
+  async function typeInto(el, text, speed, id) {
+    el.textContent = '';
+    for (var i = 0; i < text.length; i++) {
+      if (!alive(id)) return false;
+      el.textContent += text.charAt(i);
+      await wait(speed);
+    }
+    return alive(id);
+  }
+  async function runTerminalDemo() {
+    var id = ++runId;
+    manualState = null;
+    while (alive(id)) {
+      resetTerminal();
+      setAutoState('Idle');
+      await wait(700); if (!alive(id)) return;
+      if (!(await typeInto(termTyped, DEMO_PROMPT, 32, id))) return;
+      await wait(320); if (!alive(id)) return;
+      if (inputCaret) inputCaret.hidden = true;
+      termTyped.textContent = '';
+      lnUser.classList.add('on'); lnUserText.textContent = ' ' + DEMO_PROMPT;
+      await wait(280); if (!alive(id)) return;
+      setAutoState('Thinking');
+      lnRoute.classList.add('on'); lnRouteText.textContent = DEMO_ROUTE;
+      await wait(1000); if (!alive(id)) return;
+      setAutoState('Writing');
+      lnReply.classList.add('on');
+      if (!(await typeInto(lnReplyText, DEMO_REPLY1, 26, id))) return;
+      await wait(200); if (!alive(id)) return;
+      if (replyCaret) replyCaret.hidden = true;
+      setAutoState('Working');
+      await wait(260); if (!alive(id)) return;
+      lnTool1.innerHTML = DEMO_TOOLS[0]; lnTool1.classList.add('on');
+      await wait(700); if (!alive(id)) return;
+      lnTool2.innerHTML = DEMO_TOOLS[1]; lnTool2.classList.add('on');
+      await wait(900); if (!alive(id)) return;
+      lnTool3.innerHTML = DEMO_TOOLS[2]; lnTool3.classList.add('on');
+      await wait(950); if (!alive(id)) return;
+      setAutoState('Writing');
+      lnReply2.classList.add('on');
+      if (!(await typeInto(lnReply2Text, DEMO_REPLY2, 26, id))) return;
+      await wait(240); if (!alive(id)) return;
+      setAutoState('Happy');
+      lnHappy.classList.add('on'); lnHappyText.textContent = 'Fatto · 3 tool · 1,8s';
+      await wait(2700); if (!alive(id)) return;
+    }
+  }
+
+  chipButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var st = btn.getAttribute('data-state');
+      if (st === 'Auto') {
+        if (reduceMotion) {
+          autoState = 'Happy'; manualState = null; frame = 0; applyStateUI('Happy'); setChipsActive('Happy'); renderNow();
+        } else {
+          runTerminalDemo();
+        }
+        return;
+      }
+      if (!STATES[st]) return;
+      runId++;               // ferma la demo automatica
+      manualState = st;
+      frame = 0;
+      applyStateUI(st);
+      setChipsActive(st);
+      renderNow();
+    });
+  });
+
+  /* ================= AVVIO ================= */
+  applyOS(currentOS);
+  activateTab(currentOS);
+
+  if (reduceMotion) {
+    var autoChip = $('#stateChips [data-state="Auto"]');
+    if (autoChip) autoChip.hidden = true;
+    showFinalStatic();
+    frame = 0;
+    setChipsActive('Happy');
+    renderNow();
+  } else {
+    frame = 0;
+    renderNow();
+    setInterval(function () {
+      frame++;
+      renderNow();
+    }, 140);
+    runTerminalDemo();
+  }
+})();
+</script>
+
+</body>
+</html>
